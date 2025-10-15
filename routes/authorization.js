@@ -14,12 +14,12 @@ router.post("/sign-in", (req, res) => {
         try {
             const user = await connectToDatabase.findOne({ email, password});
             if (user) {
-                console.log('User found:', user);
+
                 const token =jwt.sign({email: req.body.email}, "some msg",)
                 res.json({ token });
                 // return user;
             } else {
-                console.log('User not found');
+
                 res.status(401).json({error: "User not found"});
                 // return null;
             }

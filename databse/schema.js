@@ -8,6 +8,8 @@ const ProductSchema = new Schema({
     fname: String,
     lname: String,
     email: String,
+    contact: String,
+    address: String,
     password: String,
 });
 

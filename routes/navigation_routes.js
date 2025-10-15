@@ -48,7 +48,7 @@ router.get("/profile", async (req, res) => {
     const authHeader = req.headers['authorization']; // or req.get('Authorization')
 
     const token = authHeader && authHeader.split(' ')[1]; // Remove "Bearer"
-    console.log(token);
+
     try {
         const payLoad = jwt.verify(token, "some msg");
         const user = await connectToDatabase.findOne({ email: payLoad.email });
@@ -63,5 +63,31 @@ router.get("/profile", async (req, res) => {
     }
 
 })
+
+
+router.put("/profile-edit", async (req, res) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+    console.log("edit profile", req.body);
+    try {
+        const payLoad = jwt.verify(token, "some msg");
+        const { fname, lname, email, contact, address } = req.body;
+
+        const updatedUser = await connectToDatabase.findOneAndUpdate(
+            { email: payLoad.email },
+            { $set: { fname, lname, email, contact, address } },
+            { new: true }
+        );
+
+        if (!updatedUser) {
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        res.json(updatedUser);
+    } catch (err) {
+        console.error("Profile update error:", err);
+        return res.status(401).json({ error: "Invalid token or update failed" });
+    }
+});
 
 module.exports = router;
