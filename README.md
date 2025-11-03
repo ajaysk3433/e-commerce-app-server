@@ -27,7 +27,6 @@ This is a full-stack e-commerce web application built to showcase real-world dev
 - Rapid iteration and clean code structure
 
 
-### ✨ [Demo](https://e-commerce-app-server-ixp6.onrender.com)
 
 ## Install
 
